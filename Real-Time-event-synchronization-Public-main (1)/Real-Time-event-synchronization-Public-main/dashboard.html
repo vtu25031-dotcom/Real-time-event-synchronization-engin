@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Sync - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Libraries -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <div id="gravity-canvas-container"></div>
+    
+    <nav class="navbar glass-panel">
+        <div class="nav-brand gradient-text">GRAVITY EVENT SYNC</div>
+        <div class="nav-actions">
+            <div class="notification-container">
+                <button id="noti-btn" class="btn-icon">🔔 <span id="noti-count" class="badge">0</span></button>
+                <div id="noti-dropdown" class="dropdown hidden glass-panel"></div>
+            </div>
+            <span id="user-display" class="text-muted"></span>
+            <button id="btn-logout" class="btn btn-danger btn-sm">Exit Space</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-main">
+        <div class="dash-header">
+            <h2 class="section-title">Timeline Orbit</h2>
+            <div class="header-controls">
+                <input type="text" id="search-events" placeholder="Search events..." class="search-bar glass-input">
+                <input type="date" id="filter-date" class="date-filter glass-input">
+                <button id="btn-add-event" class="btn btn-primary btn-sm">+ Deploy New Event</button>
+            </div>
+        </div>
+
+        <div id="events-container" class="events-grid">
+            <!-- Events rendered as floating bodies here -->
+        </div>
+    </main>
+
+    <!-- Modal for Create/Edit -->
+    <div id="event-modal" class="modal hidden">
+        <div class="modal-content glass-panel animate-zoom">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Mission Sync</h2>
+            <form id="form-event">
+                <input type="hidden" id="ev-id">
+                <div class="full-width">
+                    <label>Event Title</label>
+                    <input type="text" id="ev-title" placeholder="Define the event..." required class="glass-input">
+                </div>
+                <div class="full-width">
+                    <label>Briefing / Description</label>
+                    <textarea id="ev-desc" placeholder="Operational details..." class="glass-input"></textarea>
+                </div>
+                <div>
+                    <label>Operational Date</label>
+                    <input type="date" id="ev-date" required class="glass-input">
+                </div>
+                <div>
+                    <label>Time Stamp</label>
+                    <input type="time" id="ev-time" required class="glass-input">
+                </div>
+                <div class="full-width">
+                    <label>Coordination Location</label>
+                    <input type="text" id="ev-loc" placeholder="Physical or Virtual sector" class="glass-input">
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Establish Synchronization</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/gravity.js"></script>
+</body>
+
+</html>
